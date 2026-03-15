@@ -1,0 +1,128 @@
+<!-- SeaChange原创 -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双系列雷达生成器</title>
+    <!-- SeaChange -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SeaChange -->
+    <script src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="app">
+    <div class="control-panel">
+        <div class="panel-header">双系列雷达</div>
+
+        <div class="font-card">
+            <h4>字体设置</h4>
+            <div class="font-row">
+                <div class="font-item">
+                    <label>选择字体</label>
+                    <select id="fontFamilySelect">
+                        <option value="Microsoft YaHei" selected>加载中...请稍候</option>
+                    </select>
+                </div>
+            </div>
+            <div class="font-row">
+                <div class="font-item">
+                    <label>基础字号 (轴/图例/标签) <span id="baseFontSizeVal" class="value-indicator">13px</span></label>
+                    <input type="range" id="baseFontSize" min="10" max="24" step="1" value="13">
+                </div>
+                <div class="font-item">
+                    <label>标题字号 <span id="titleFontSizeVal" class="value-indicator">16px</span></label>
+                    <input type="range" id="titleFontSize" min="12" max="32" step="1" value="16">
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="upper-card">
+            <h3>上部雷达<span class="badge">适合积极/优势的分析</span></h3>
+            <div class="series-row">
+                <div class="series-item">
+                    <label>系列1名称</label>
+                    <input type="text" id="upperSeries1Name" value="利 - 产业经济">
+                </div>
+                <div class="series-item">
+                    <label>系列2名称</label>
+                    <input type="text" id="upperSeries2Name" value="利 - 社会民生">
+                </div>
+            </div>
+            <div style="display: flex; gap: 16px; margin-bottom: 18px;">
+                <div style="flex:1">
+                    <label style="font-size:13px; color:#2d5277;">全局最大值</label>
+                    <input type="number" id="upperMax" value="150" step="5" min="10" style="width:100%; padding:8px; border-radius:30px; border:1px solid #b9d1e8;">
+                </div>
+                <div style="flex:1">
+                    <label style="font-size:13px; color:#2d5277;">图表标题</label>
+                    <input type="text" id="upperTitle" value="AI 产业机遇 (利)" style="width:100%; padding:8px; border-radius:30px; border:1px solid #b9d1e8;">
+                </div>
+            </div>
+
+            <div class="dimension-header">
+                <span>📋 维度配置 (名称 / 系列1值 / 系列2值)</span>
+            </div>
+            <div class="dim-grid">
+                <span>维度名称</span><span>系列1值</span><span>系列2值</span><span></span>
+            </div>
+            <div class="dimension-list" id="upperDimList"></div>
+            <button class="add-dim-btn" id="addUpperDim">➕ 添加维度 (利)</button>
+        </div>
+
+        <div class="card" id="lower-card">
+            <h3>下部雷达<span class="badge lower">适合风险/弊端的分析</span></h3>
+            <div class="series-row">
+                <div class="series-item">
+                    <label>系列1名称</label>
+                    <input type="text" id="lowerSeries1Name" value="弊 - 就业结构">
+                </div>
+                <div class="series-item">
+                    <label>系列2名称</label>
+                    <input type="text" id="lowerSeries2Name" value="弊 - 伦理安全">
+                </div>
+            </div>
+            <div style="display: flex; gap: 16px; margin-bottom: 18px;">
+                <div style="flex:1">
+                    <label style="font-size:13px; color:#2d5277;">全局最大值</label>
+                    <input type="number" id="lowerMax" value="150" step="5" min="10" style="width:100%; padding:8px; border-radius:30px; border:1px solid #b9d1e8;">
+                </div>
+                <div style="flex:1">
+                    <label style="font-size:13px; color:#2d5277;">图表标题</label>
+                    <input type="text" id="lowerTitle" value="AI 产业风险 (弊)" style="width:100%; padding:8px; border-radius:30px; border:1px solid #b9d1e8;">
+                </div>
+            </div>
+            <div class="dimension-header">
+                <span>📋 维度配置 (名称 / 系列1值 / 系列2值)</span>
+            </div>
+            <div class="dim-grid">
+                <span>维度名称</span><span>系列1值</span><span>系列2值</span><span></span>
+            </div>
+            <div class="dimension-list" id="lowerDimList"></div>
+            <button class="add-dim-btn" id="addLowerDim">➕ 添加维度 (弊)</button>
+        </div>
+        <div class="footnote">* 适合各种多维、多变量的对比以及综合评价</div>
+    </div>
+
+    <div class="chart-area">
+        <div class="chart-wrapper">
+            <button class="copy-btn" id="copyUpperBtn">📋 复制上部图表代码</button>
+            <div id="chart-upper" class="chart-container"></div>
+        </div>
+        <div class="chart-wrapper">
+            <button class="copy-btn" id="copyLowerBtn">📋 复制下部图表代码</button>
+            <div id="chart-lower" class="chart-container"></div>
+        </div>
+        <div class="footer">
+            <span>基于 ECharts 改造  · </span>
+            <a href="http://www.seachange.chat" target="_blank">SeaChange原创开源 </a>
+            <span> · </span>
+            <a href="https://github.com/China-SeaChange/Chart.git" target="_blank"><i class="github-icon"></i>GitHub 仓库</a>
+        </div>
+    </div>
+</div>
+
+<!--SeaChange -->
+<script src="script.js"></script>
+</body>
+</html>
